@@ -17,7 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,8 +26,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.practicum.playlistmaker.ui.theme.Blue
 import com.practicum.playlistmaker.ui.theme.PlaylistMakerTheme
 
 class MainActivity : ComponentActivity() {
@@ -60,18 +61,18 @@ fun MainScreen(
 ) {
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
+        color = Blue
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp)
+                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 28.dp)
         ) {
             Text(
                 text = stringResource(id = R.string.main_title),
                 fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onBackground,
+                fontWeight = FontWeight.Medium,
+                color = Color.White,
                 modifier = Modifier.padding(top = 14.dp, bottom = 24.dp, start = 8.dp)
             )
 
@@ -99,8 +100,6 @@ fun MainScreen(
                 onClick = onSettingsClick,
                 modifier = Modifier.weight(1f)
             )
-
-            Spacer(modifier = Modifier.height(16.dp))
         }
     }
 }
@@ -139,9 +138,21 @@ fun MainButton(
             Text(
                 text = text,
                 fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.Medium,
                 color = Color(0xFF1A1B22)
             )
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun MainScreenPreview() {
+    PlaylistMakerTheme {
+        MainScreen(
+            onSearchClick = {},
+            onMediaClick = {},
+            onSettingsClick = {}
+        )
     }
 }
