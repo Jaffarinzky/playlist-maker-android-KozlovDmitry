@@ -186,12 +186,21 @@ private fun SearchResults(
         ) {
             CircularProgressIndicator()
         }
-        is SearchState.Success -> LazyColumn(
-            modifier = modifier,
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            items(screenState.foundList, key = { it.id }) { track ->
-                TrackListItem(track = track, onClick = { onTrackClick(track) })
+        is SearchState.Success -> {
+            if (screenState.foundList.isEmpty()) {
+                InformerState(
+                    titleText = stringResource(R.string.no_tracks_found),
+                    modifier = modifier
+                )
+            } else {
+                LazyColumn(
+                    modifier = modifier,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    items(screenState.foundList, key = { it.id }) { track ->
+                        TrackListItem(track = track, onClick = { onTrackClick(track) })
+                    }
+                }
             }
         }
         is SearchState.Fail -> InformerState(

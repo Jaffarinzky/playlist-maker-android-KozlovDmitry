@@ -2,9 +2,9 @@ package com.practicum.playlistmaker.ui.navigation
 
 import android.content.Intent
 import android.net.Uri
-import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -14,11 +14,14 @@ import com.practicum.playlistmaker.ui.search.SearchViewModel
 import com.practicum.playlistmaker.ui.search.TrackDetailsScreen
 import com.practicum.playlistmaker.ui.search.SearchScreen
 import com.practicum.playlistmaker.ui.setting.SettingsScreen
+import com.practicum.playlistmaker.ui.library.LibraryPlaceholderScreen
 
 enum class PlaylistScreen(val route: String) {
     MAIN("main"),
     SEARCH("search"),
-    SETTINGS("settings")
+    SETTINGS("settings"),
+    PLAYLISTS("playlists"),
+    FAVORITES("favorites")
 }
 
 @Composable
@@ -40,20 +43,8 @@ fun PlaylistHost(navController: NavHostController, searchViewModel: SearchViewMo
         composable(PlaylistScreen.MAIN.route) {
             MainScreen(
                 onSearchClick = { navigateTo(PlaylistScreen.SEARCH) },
-                onPlaylistsClick = {
-                    Toast.makeText(
-                        context,
-                        context.getString(R.string.button_pressed, context.getString(R.string.button_playlists)),
-                        Toast.LENGTH_SHORT
-                    ).show()
-                },
-                onFavoritesClick = {
-                    Toast.makeText(
-                        context,
-                        context.getString(R.string.button_pressed, context.getString(R.string.button_favorites)),
-                        Toast.LENGTH_SHORT
-                    ).show()
-                },
+                onPlaylistsClick = { navigateTo(PlaylistScreen.PLAYLISTS) },
+                onFavoritesClick = { navigateTo(PlaylistScreen.FAVORITES) },
                 onSettingsClick = { navigateTo(PlaylistScreen.SETTINGS) }
             )
         }
@@ -69,6 +60,20 @@ fun PlaylistHost(navController: NavHostController, searchViewModel: SearchViewMo
         composable("track_details") {
             TrackDetailsScreen(
                 track = searchViewModel.selectedTrack,
+                onBackClick = ::navigateBack
+            )
+        }
+
+        composable(PlaylistScreen.PLAYLISTS.route) {
+            LibraryPlaceholderScreen(
+                title = stringResource(R.string.button_playlists),
+                onBackClick = ::navigateBack
+            )
+        }
+
+        composable(PlaylistScreen.FAVORITES.route) {
+            LibraryPlaceholderScreen(
+                title = stringResource(R.string.button_favorites),
                 onBackClick = ::navigateBack
             )
         }

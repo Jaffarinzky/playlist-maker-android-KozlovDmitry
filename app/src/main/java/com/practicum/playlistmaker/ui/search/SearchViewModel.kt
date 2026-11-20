@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.practicum.playlistmaker.domain.api.TracksRepository
 import com.practicum.playlistmaker.domain.model.Track
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -28,15 +29,11 @@ class SearchViewModel(
         }
 
         searchJob?.cancel()
-        searchJob = viewModelScope.launch {
+        searchJob = viewModelScope.launch(Dispatchers.IO) {
             _searchScreenState.value = SearchState.Searching
             try {
                 val result = trackRepository.searchTracksContains(expression)
-                _searchScreenState.value = if (result.isNotEmpty()) {
-                    SearchState.Success(result)
-                } else {
-                    SearchState.Fail("Ничего не найдено")
-                }
+                _searchScreenState.value = SearchState.Success(result)
             } catch (exception: CancellationException) {
                 throw exception
             } catch (exception: Exception) {
