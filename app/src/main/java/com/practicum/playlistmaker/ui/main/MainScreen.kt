@@ -1,0 +1,139 @@
+package com.practicum.playlistmaker.ui.main
+
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.practicum.playlistmaker.R
+import com.practicum.playlistmaker.ui.theme.Blue
+import com.practicum.playlistmaker.ui.theme.PlaylistMakerTheme
+
+@Composable
+fun MainScreen(
+    onSearchClick: () -> Unit,
+    onPlaylistsClick: () -> Unit,
+    onFavoritesClick: () -> Unit,
+    onSettingsClick: () -> Unit
+) {
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+        ) {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp),
+                color = Blue
+            ) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.CenterStart
+                ) {
+                    Text(
+                        text = stringResource(R.string.main_title),
+                        color = Color.White,
+                        fontSize = 18.sp,
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
+                }
+            }
+
+            Column(modifier = Modifier.padding(top = 4.dp)) {
+                MainMenuItem(
+                    text = stringResource(R.string.button_search),
+                    iconId = R.drawable.ic_search,
+                    onClick = onSearchClick
+                )
+                MainMenuItem(
+                    text = stringResource(R.string.button_playlists),
+                    iconId = R.drawable.ic_playlists,
+                    onClick = onPlaylistsClick
+                )
+                MainMenuItem(
+                    text = stringResource(R.string.button_favorites),
+                    iconId = R.drawable.ic_favorites,
+                    onClick = onFavoritesClick
+                )
+                MainMenuItem(
+                    text = stringResource(R.string.button_settings),
+                    iconId = R.drawable.ic_settings,
+                    onClick = onSettingsClick
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MainMenuItem(
+    text: String,
+    iconId: Int,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(44.dp)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(iconId),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.size(24.dp)
+        )
+        Text(
+            text = text,
+            color = MaterialTheme.colorScheme.onBackground,
+            fontSize = 16.sp,
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 8.dp)
+        )
+        Icon(
+            painter = painterResource(R.drawable.ic_chevron_right),
+            contentDescription = null,
+            tint = Color(0xFFB3B3B8),
+            modifier = Modifier.size(24.dp)
+        )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun MainScreenPreview() {
+    PlaylistMakerTheme {
+        MainScreen(
+            onSearchClick = {},
+            onPlaylistsClick = {},
+            onFavoritesClick = {},
+            onSettingsClick = {}
+        )
+    }
+}
