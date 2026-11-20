@@ -1,7 +1,6 @@
 package com.practicum.playlistmaker
 
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.clickable
@@ -26,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.compose.rememberNavController
 import com.practicum.playlistmaker.ui.theme.Blue
 import com.practicum.playlistmaker.ui.theme.PlaylistMakerTheme
 
@@ -34,23 +34,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             PlaylistMakerTheme {
-                MainScreen(
-                    onSearchClick = { showButtonToast(R.string.button_search) },
-                    onPlaylistsClick = { showButtonToast(R.string.button_playlists) },
-                    onFavoritesClick = { showButtonToast(R.string.button_favorites) },
-                    onSettingsClick = { showButtonToast(R.string.button_settings) }
-                )
+                PlaylistHost(navController = rememberNavController())
             }
         }
-    }
-
-    private fun showButtonToast(buttonNameRes: Int) {
-        val buttonName = getString(buttonNameRes)
-        Toast.makeText(
-            this,
-            getString(R.string.button_pressed, buttonName),
-            Toast.LENGTH_SHORT
-        ).show()
     }
 }
 
