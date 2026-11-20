@@ -10,6 +10,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.practicum.playlistmaker.R
 import com.practicum.playlistmaker.ui.main.MainScreen
+import com.practicum.playlistmaker.ui.search.SearchViewModel
+import com.practicum.playlistmaker.ui.search.TrackDetailsScreen
 import com.practicum.playlistmaker.ui.search.SearchScreen
 import com.practicum.playlistmaker.ui.setting.SettingsScreen
 
@@ -20,7 +22,7 @@ enum class PlaylistScreen(val route: String) {
 }
 
 @Composable
-fun PlaylistHost(navController: NavHostController) {
+fun PlaylistHost(navController: NavHostController, searchViewModel: SearchViewModel) {
     val context = LocalContext.current
 
     fun navigateTo(screen: PlaylistScreen) {
@@ -57,7 +59,18 @@ fun PlaylistHost(navController: NavHostController) {
         }
 
         composable(PlaylistScreen.SEARCH.route) {
-            SearchScreen(onBackClick = ::navigateBack)
+            SearchScreen(
+                searchViewModel = searchViewModel,
+                navigateToDetailScreen = { navController.navigate("track_details") },
+                navigateBack = ::navigateBack
+            )
+        }
+
+        composable("track_details") {
+            TrackDetailsScreen(
+                track = searchViewModel.selectedTrack,
+                onBackClick = ::navigateBack
+            )
         }
 
         composable(PlaylistScreen.SETTINGS.route) {
