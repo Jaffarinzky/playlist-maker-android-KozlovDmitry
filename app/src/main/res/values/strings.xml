@@ -13,6 +13,7 @@
     <string name="clear_search">Очистить поиск</string>
     <string name="search_icon">Искать треки</string>
     <string name="search_connection_error">Проверьте подключение к интернету</string>
+    <string name="no_tracks_found">Ничего не найдено</string>
     <string name="track_details">Детали трека</string>
     <string name="arrow_forward">Открыть детали трека</string>
     <string name="navigate_back">Назад</string>
