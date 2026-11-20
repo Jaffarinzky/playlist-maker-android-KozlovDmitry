@@ -1,0 +1,83 @@
+package com.practicum.playlistmaker
+
+import android.content.Intent
+import android.net.Uri
+import android.widget.Toast
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+
+enum class PlaylistScreen(val route: String) {
+    MAIN("main"),
+    SEARCH("search"),
+    SETTINGS("settings")
+}
+
+@Composable
+fun PlaylistHost(navController: NavHostController) {
+    val context = LocalContext.current
+
+    fun navigateTo(screen: PlaylistScreen) {
+        navController.navigate(screen.route)
+    }
+
+    fun navigateBack() {
+        navController.popBackStack()
+    }
+
+    NavHost(
+        navController = navController,
+        startDestination = PlaylistScreen.MAIN.route
+    ) {
+        composable(PlaylistScreen.MAIN.route) {
+            MainScreen(
+                onSearchClick = { navigateTo(PlaylistScreen.SEARCH) },
+                onPlaylistsClick = {
+                    Toast.makeText(
+                        context,
+                        context.getString(R.string.button_pressed, context.getString(R.string.button_playlists)),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                },
+                onFavoritesClick = {
+                    Toast.makeText(
+                        context,
+                        context.getString(R.string.button_pressed, context.getString(R.string.button_favorites)),
+                        Toast.LENGTH_SHORT
+                    ).show()
+                },
+                onSettingsClick = { navigateTo(PlaylistScreen.SETTINGS) }
+            )
+        }
+
+        composable(PlaylistScreen.SEARCH.route) {
+            SearchScreen(onBackClick = ::navigateBack)
+        }
+
+        composable(PlaylistScreen.SETTINGS.route) {
+            SettingsScreen(
+                onBackClick = ::navigateBack,
+                onShareClick = { message, chooserTitle ->
+                    val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, message)
+                    }
+                    context.startActivity(Intent.createChooser(shareIntent, chooserTitle))
+                },
+                onSupportClick = { email, subject, body ->
+                    val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
+                        data = Uri.fromParts("mailto", email, null)
+                        putExtra(Intent.EXTRA_SUBJECT, subject)
+                        putExtra(Intent.EXTRA_TEXT, body)
+                    }
+                    context.startActivity(emailIntent)
+                },
+                onAgreementClick = { url ->
+                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                }
+            )
+        }
+    }
+}
