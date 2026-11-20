@@ -1,21 +1,19 @@
 package com.practicum.playlistmaker
 
-import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -25,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -38,15 +35,80 @@ class MainActivity : ComponentActivity() {
         setContent {
             PlaylistMakerTheme {
                 MainScreen(
-                    onSearchClick = {
-                        startActivity(Intent(this, SearchActivity::class.java))
-                    },
-                    onMediaClick = {
-                        startActivity(Intent(this, MediaActivity::class.java))
-                    },
-                    onSettingsClick = {
-                        startActivity(Intent(this, SettingsActivity::class.java))
-                    }
+                    onSearchClick = { showButtonToast(R.string.button_search) },
+                    onPlaylistsClick = { showButtonToast(R.string.button_playlists) },
+                    onFavoritesClick = { showButtonToast(R.string.button_favorites) },
+                    onSettingsClick = { showButtonToast(R.string.button_settings) }
+                )
+            }
+        }
+    }
+
+    private fun showButtonToast(buttonNameRes: Int) {
+        val buttonName = getString(buttonNameRes)
+        Toast.makeText(
+            this,
+            getString(R.string.button_pressed, buttonName),
+            Toast.LENGTH_SHORT
+        ).show()
+    }
+}
+
+@Composable
+fun MainScreen(
+    onSearchClick: () -> Unit,
+    onPlaylistsClick: () -> Unit,
+    onFavoritesClick: () -> Unit,
+    onSettingsClick: () -> Unit
+) {
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = androidx.compose.material3.MaterialTheme.colorScheme.background
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .statusBarsPadding()
+        ) {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp),
+                color = Blue
+            ) {
+                Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.CenterStart
+                ) {
+                    Text(
+                        text = stringResource(R.string.main_title),
+                        color = Color.White,
+                        fontSize = 18.sp,
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                    )
+                }
+            }
+
+            Column(modifier = Modifier.padding(top = 4.dp)) {
+                MainMenuItem(
+                    text = stringResource(R.string.button_search),
+                    iconId = R.drawable.ic_search,
+                    onClick = onSearchClick
+                )
+                MainMenuItem(
+                    text = stringResource(R.string.button_playlists),
+                    iconId = R.drawable.ic_playlists,
+                    onClick = onPlaylistsClick
+                )
+                MainMenuItem(
+                    text = stringResource(R.string.button_favorites),
+                    iconId = R.drawable.ic_favorites,
+                    onClick = onFavoritesClick
+                )
+                MainMenuItem(
+                    text = stringResource(R.string.button_settings),
+                    iconId = R.drawable.ic_settings,
+                    onClick = onSettingsClick
                 )
             }
         }
@@ -54,94 +116,39 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun MainScreen(
-    onSearchClick: () -> Unit,
-    onMediaClick: () -> Unit,
-    onSettingsClick: () -> Unit
-) {
-    Surface(
-        modifier = Modifier.fillMaxSize(),
-        color = Blue
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 28.dp)
-        ) {
-            Text(
-                text = stringResource(id = R.string.main_title),
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Medium,
-                color = Color.White,
-                modifier = Modifier.padding(top = 14.dp, bottom = 24.dp, start = 8.dp)
-            )
-
-            MainButton(
-                text = stringResource(id = R.string.button_search),
-                iconId = R.drawable.ic_search,
-                onClick = onSearchClick,
-                modifier = Modifier.weight(1f)
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            MainButton(
-                text = stringResource(id = R.string.button_media),
-                iconId = R.drawable.ic_media,
-                onClick = onMediaClick,
-                modifier = Modifier.weight(1f)
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            MainButton(
-                text = stringResource(id = R.string.button_settings),
-                iconId = R.drawable.ic_settings,
-                onClick = onSettingsClick,
-                modifier = Modifier.weight(1f)
-            )
-        }
-    }
-}
-
-@Composable
-fun MainButton(
+private fun MainMenuItem(
     text: String,
     iconId: Int,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    onClick: () -> Unit
 ) {
-    Button(
-        onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        colors = ButtonDefaults.buttonColors(
-            containerColor = Color.White,
-            contentColor = Color(0xFF1A1B22)
-        ),
-        elevation = ButtonDefaults.buttonElevation(
-            defaultElevation = 0.dp,
-            pressedElevation = 2.dp
-        )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(44.dp)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Row(
-            modifier = Modifier.fillMaxSize(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center
-        ) {
-            Icon(
-                painter = painterResource(id = iconId),
-                contentDescription = text,
-                tint = Color(0xFF1A1B22)
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                text = text,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Medium,
-                color = Color(0xFF1A1B22)
-            )
-        }
+        Icon(
+            painter = painterResource(iconId),
+            contentDescription = null,
+            tint = androidx.compose.material3.MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier.size(24.dp)
+        )
+        Text(
+            text = text,
+            color = androidx.compose.material3.MaterialTheme.colorScheme.onBackground,
+            fontSize = 16.sp,
+            modifier = Modifier
+                .weight(1f)
+                .padding(start = 8.dp)
+        )
+        Icon(
+            painter = painterResource(R.drawable.ic_chevron_right),
+            contentDescription = null,
+            tint = Color(0xFFB3B3B8),
+            modifier = Modifier.size(24.dp)
+        )
     }
 }
 
@@ -151,7 +158,8 @@ fun MainScreenPreview() {
     PlaylistMakerTheme {
         MainScreen(
             onSearchClick = {},
-            onMediaClick = {},
+            onPlaylistsClick = {},
+            onFavoritesClick = {},
             onSettingsClick = {}
         )
     }

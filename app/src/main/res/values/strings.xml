@@ -2,8 +2,10 @@
     <string name="app_name">Playlist Maker</string>
     <string name="main_title">Playlist Maker</string>
     <string name="button_search">Поиск</string>
-    <string name="button_media">Медиатека</string>
+    <string name="button_playlists">Плейлисты</string>
+    <string name="button_favorites">Избранное</string>
     <string name="button_settings">Настройки</string>
+    <string name="button_pressed">Нажата кнопка \"%1$s\"</string>
     <string name="title_search">Поиск</string>
     <string name="title_media">Медиатека</string>
     <string name="title_settings">Настройки</string>
